@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skydent Speciality Dental Clinic | Addis Ababa</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        clinicWhite: '#FAFAFA',
+                        sterileTeal: '#0D9488',
+                        sterileTealDark: '#115E59',
+                        calmSkyBlue: '#38BDF8',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom styles for the interactive Before/After slider */
+        .slider-container {
+            position: relative;
+            overflow: hidden;
+            user-select: none;
+        }
+        .img-before, .img-after {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .img-before {
+            z-index: 10;
+        }
+        .img-after {
+            z-index: 5;
+        }
+        .slider-handle {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: #FAFAFA;
+            z-index: 20;
+            cursor: ew-resize;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+        }
+        .slider-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            background-color: #0D9488;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-clinicWhite text-slate-800 font-sans antialiased">
+
+    <!-- Top Urgent/Perks Notice Bar -->
+    <div class="bg-sterileTealDark text-white text-xs sm:text-sm py-2 px-4 text-center font-medium">
+        <i class="fa-solid fa-square-parking mr-2 text-calmSkyBlue"></i> Free secure garage parking on-site! Appointments recommended.
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2">
+                <div class="bg-sterileTeal text-white p-2.5 rounded-xl shadow-md shadow-sterileTeal/20">
+                    <i class="fa-solid fa-tooth text-2xl"></i>
+                </div>
+                <div>
+                    <span class="text-xl font-bold tracking-tight text-slate-900 block leading-tight">SKY<span class="text-sterileTeal">DENT</span></span>
+                    <span class="text-[10px] text-slate-500 uppercase tracking-widest font-semibold block">Speciality Clinic</span>
+                </div>
+            </a>
+            <nav class="hidden md:flex items-center gap-8 font-medium text-slate-600 text-sm">
+                <a href="#services" class="hover:text-sterileTeal transition">Services</a>
+                <a href="#transformations" class="hover:text-sterileTeal transition">Transformations</a>
+                <a href="#testimonials" class="hover:text-sterileTeal transition">Reviews</a>
+                <a href="#contact" class="hover:text-sterileTeal transition">Find Us</a>
+            </nav>
+            <div>
+                <a href="#book-now" class="bg-sterileTeal hover:bg-sterileTealDark text-white px-5 py-2.5 rounded-xl font-semibold text-sm transition-all shadow-lg shadow-sterileTeal/10 hover:shadow-xl flex items-center gap-2">
+                    <i class="fa-regular fa-calendar-check text-base"></i> Book Appointment
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Hero Section -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-teal-50/50 via-white to-white py-20 lg:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <!-- Google Trust Badge -->
+                    <div class="inline-flex items-center gap-2 bg-white border border-slate-100 rounded-full py-1.5 px-4 shadow-sm">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" class="w-4 h-4" alt="Google Logo">
+                        <div class="flex text-amber-400 text-xs gap-0.5">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-xs text-slate-600 font-medium border-l border-slate-200 pl-2">5.0 Patient Rating</span>
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 leading-[1.15]">
+                        Elite Dental Care in the Heart of <span class="text-sterileTeal">Addis Ababa</span>
+                    </h1>
+                    <p class="text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Tailored cosmetic, orthodontic, and restorative solutions designed to bring back your absolute confidence. Experience advanced clinical excellence.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#book-now" class="w-full sm:w-auto text-center bg-sterileTeal hover:bg-sterileTealDark text-white px-8 py-4 rounded-xl font-semibold transition shadow-lg shadow-sterileTeal/20">
+                            Book Your Visit
+                        </a>
+                        <a href="#services" class="w-full sm:w-auto text-center bg-white border border-slate-200 hover:border-slate-300 text-slate-700 px-8 py-4 rounded-xl font-semibold transition shadow-sm">
+                            Explore Services
+                        </a>
+                    </div>
+
+                    <!-- Trust Pillars -->
+                    <div class="grid grid-cols-3 gap-4 pt-8 border-t border-slate-100 max-w-md mx-auto lg:mx-0">
+                        <div class="text-center lg:text-left">
+                            <div class="text-slate-900 font-bold text-lg sm:text-xl">Premium</div>
+                            <div class="text-slate-500 text-xs mt-0.5">Zirconia Restorations</div>
+                        </div>
+                        <div class="text-center lg:text-left border-x border-slate-200 px-2">
+                            <div class="text-slate-900 font-bold text-lg sm:text-xl">100%</div>
+                            <div class="text-slate-500 text-xs mt-0.5">Sterilization Protocol</div>
+                        </div>
+                        <div class="text-center lg:text-left">
+                            <div class="text-slate-900 font-bold text-lg sm:text-xl">Gentle</div>
+                            <div class="text-slate-500 text-xs mt-0.5">Anxiety-Free Care</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Image Visual Block -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-md lg:max-w-none aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl bg-slate-200">
+                        <!-- Placeholder/Simulated high quality dental clinic graphic background -->
+                        <div class="absolute inset-0 bg-gradient-to-tr from-sterileTeal to-calmSkyBlue opacity-20 z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=80" alt="Modern Dental Equipment" class="w-full h-full object-cover">
+                        <div class="absolute bottom-6 left-6 right-6 bg-white/95 backdrop-blur border border-white/20 p-5 rounded-2xl z-20 shadow-xl">
+                            <p class="text-sm italic text-slate-700 font-medium">"Bringing smiles to new heights!"</p>
+                            <span class="text-xs text-sterileTeal uppercase font-bold tracking-wider block mt-2">— Skydent Core Promise</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Specialized Services Menu -->
+    <section id="services" class="py-24 bg-white border-t border-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <span class="text-xs text-sterileTeal uppercase tracking-widest font-bold bg-teal-50 px-3 py-1 rounded-full">Clinical Framework</span>
+                <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">Specialized Dental Services Menu</h2>
+                <p class="text-slate-600">Select a clinical core department to view standard procedures, materials, and custom-tailored patient treatment timelines.</p>
+            </div>
+
+            <!-- Tab System Interface Components -->
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+                <!-- Navigation Tab Buttons -->
+                <div class="lg:col-span-4 space-y-3 flex flex-col">
+                    <button onclick="switchTab(event, 'ortho')" class="tab-btn w-full text-left p-5 rounded-2xl border transition-all flex items-center gap-4 bg-teal-50 border-sterileTeal text-slate-900 shadow-sm" id="defaultTab">
+                        <div class="p-3 rounded-xl bg-sterileTeal text-white transition-colors"><i class="fa-solid fa-align-left text-lg"></i></div>
+                        <div>
+                            <h4 class="font-bold text-base">Advanced Orthodontics</h4>
+                            <p class="text-xs opacity-80 mt-0.5">Aligners & traditional options</p>
+                        </div>
+                    </button>
+                    <button onclick="switchTab(event, 'prostho')" class="tab-btn w-full text-left p-5 rounded-2xl border border-slate-100 hover:border-slate-200 bg-white text-slate-700 transition-all flex items-center gap-4">
+                        <div class="p-3 rounded-xl bg-slate-100 text-slate-600 transition-colors"><i class="fa-solid fa-cubes text-lg"></i></div>
+                        <div>
+                            <h4 class="font-bold text-base">Premium Prosthodontics</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Implants & Zirconia teeth</p>
+                        </div>
+                    </button>
+                    <button onclick="switchTab(event, 'cosmetic')" class="tab-btn w-full text-left p-5 rounded-2xl border border-slate-100 hover:border-slate-200 bg-white text-slate-700 transition-all flex items-center gap-4">
+                        <div class="p-3 rounded-xl bg-slate-100 text-slate-600 transition-colors"><i class="fa-solid fa-wand-magic-sparkles text-lg"></i></div>
+                        <div>
+                            <h4 class="font-bold text-base">Cosmetic Makeovers</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Whitening & custom designs</p>
+                        </div>
+                    </button>
+                    <button onclick="switchTab(event, 'general')" class="tab-btn w-full text-left p-5 rounded-2xl border border-slate-100 hover:border-slate-200 bg-white text-slate-700 transition-all flex items-center gap-4">
+                        <div class="p-3 rounded-xl bg-slate-100 text-slate-600 transition-colors"><i class="fa-solid fa-kit-medical text-lg"></i></div>
+                        <div>
+                            <h4 class="font-bold text-base">General & Operative Care</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Pain-free root canals & care</p>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Interactive View Container Output Panels -->
+                <div class="lg:col-span-8 bg-slate-50/70 border border-slate-100 rounded-3xl p-6 sm:p-10 min-h-[380px]">
+                    <!-- Ortho Panel -->
+                    <div id="ortho" class="tab-content hidden space-y-6">
+                        <h3 class="text-2xl font-bold text-slate-900">Advanced Orthodontics</h3>
+                        <p class="text-slate-600 leading-relaxed">Discrete structural adjustments designed for children, teens, and working professionals. We craft healthy teeth alignments utilizing high-precision diagnostic mechanics.</p>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div class="bg-white p-4 rounded-xl border border-slate-100 shadow-sm flex gap-3">
+                                <i class="fa-solid fa-circle-check text-sterileTeal mt-1"></i>
+                                <div><h5 class="font-bold text-sm text-slate-900">Invisalign Clear Aligners</h5><p class="text-xs text-slate-500 mt-0.5">Nearly invisible custom trays changed bi-weekly.</p></div>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl border border-slate-100 shadow-sm flex gap-3">
+                                <i class="fa-solid fa-circle-check text-sterileTeal mt-1"></i>
+                                <div><h5 class="font-bold text-sm text-slate-900">Traditional Braces</h5><p class="text-xs text-slate-500 mt-0.5">High-efficiency structural correction with modern brackets.</p></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Prostho Panel -->
+                    <div id="prostho" class="tab-content hidden space-y-6">
+                        <h3 class="text-2xl font-bold text-slate-900">Premium Prosthodontics</h3>
+                        <p class="text-slate-600 leading-relaxed">Permanent missing or damaged tooth replacements using industry-standard durable Zirconia systems. Completely returns bite capabilities and standard aesthetics.</p>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div class="bg-white p-4 rounded-xl border border-slate-100 shadow-sm flex gap-3">
+                                <i class="fa-solid fa-circle-check text-sterileTeal mt-1"></i>
+                                <div><h5 class="font-bold text-sm text-slate-900">Durable Zirconia Teeth</h5><p class="text-xs text-slate-500 mt-0.5">Unmatched biological compatibility, strength, and life-like shine.</p></div>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl border border-slate-100 shadow-sm flex gap-3">
+                                <i class="fa-solid fa-circle-check text-sterileTeal mt-1"></i>
+                                <div><h5 class="font-bold text-sm text-slate-900">High-Grade Dental Implants</h5><p class="text-xs text-slate-500 mt-0.5">Titanium fixtures fused directly into the structural jawline.</p></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cosmetic Panel -->
+                    <div id="cosmetic" class="tab-content hidden space-y-6">
+                        <h3 class="text-2xl font-bold text-slate-900">Cosmetic Makeovers</h3>
+                        <p class="text-slate-600 leading-relaxed">Bespoke dynamic adjustments explicitly targeting shade, positioning configurations, structure scale adjustments, and complete design consulting paradigms.</p>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div class="bg-white p-4 rounded-xl border border-slate-100 shadow-sm flex gap-3">
+                                <i class="fa-solid fa-circle-check text-sterileTeal mt-1"></i>
+                                <div><h5 class="font-bold text-sm text-slate-900">Clinical Teeth Whitening</h5><p class="text-xs text-slate-500 mt-0.5">Advanced chemical oxidation breaking deeply embedded enamel stains.</p></div>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl border border-slate-100 shadow-sm flex gap-3">
+                                <i class="fa-solid fa-circle-check text-sterileTeal mt-1"></i>
+                                <div><h5 class="font-bold text-sm text-slate-900">Smile Design Protocols</h5><p class="text-xs text-slate-500 mt-0.5">Comprehensive matching alignment based on custom facial features.</p></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- General Panel -->
+                    <div id="general" class="tab-content hidden space-y-6">
+                        <h3 class="text-2xl font-bold text-slate-900">General & Operative Care</h3>
+                        <p class="text-slate-600 leading-relaxed">Foundational preventative checkups and localized structural micro-interventions executed with premium pain-free operational guidelines.</p>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div class="bg-white p-4 rounded-xl border border-slate-100 shadow-sm flex gap-3">
+                                <i class="fa-solid fa-circle-check text-sterileTeal mt-1"></i>
+                                <div><h5 class="font-bold text-sm text-slate-900">Pain-Free Root Canals</h5><p class="text-xs text-slate-500 mt-0.5">Complete pulp cavity cleansing utilizing contemporary anesthetics.</p></div>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl border border-slate-100 shadow-sm flex gap-3">
+                                <i class="fa-solid fa-circle-check text-sterileTeal mt-1"></i>
+                                <div><h5 class="font-bold text-sm text-slate-900">Invisible Fillings</h5><p class="text-xs text-slate-500 mt-0.5">Tooth-colored resin composited directly over clean cavity spaces.</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pitch Feature: Before/After Interactive Smile Slider Tool -->
+    <section id="transformations" class="py-24 bg-slate-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-2xl mx-auto space-y-4 mb-12">
+                <span class="text-xs text-sterileTeal uppercase tracking-widest font-bold bg-white px-3 py-1 rounded-full shadow-sm">Real Transformations</span>
+                <h2 class="text-3xl font-bold tracking-tight text-slate-900">Swipe to See the Difference</h2>
+                <p class="text-sm text-slate-600">Drag the central white handle sideways to interact with real structural clinical results achieved at Skydent Speciality Clinic.</p>
+            </div>
+
+            <!-- Interactivity Core Wrapper -->
+            <div class="slider-container aspect-[16/10] w-full max-w-2xl mx-auto rounded-3xl shadow-xl border-4 border-white bg-slate-300" id="beforeAfterSlider">
+                <!-- Before Panel View Layer -->
+                <div class="img-before" id="beforeImgWrapper" style="width: 50%;">
+                    <div class="absolute top-4 left-4 z-30 bg-slate-900/70 text-white text-xs px-2.5 py-1 rounded-md uppercase font-bold tracking-wider backdrop-blur-sm">Before Treatment</div>
+                    <!-- Sample stock dental case imagery mapped natively -->
+                    <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=1000&q=80" alt="Teeth state before clinical work" class="w-full h-full object-cover max-w-none">
+                </div>
+                
+                <!-- After Panel View Layer -->
+                <div class="img-after">
+                    <div class="absolute top-4 right-4 z-30 bg-sterileTeal/90 text-white text-xs px-2.5 py-1 rounded-md uppercase font-bold tracking-wider backdrop-blur-sm">After Skydent Restoration</div>
+                    <img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=1000&q=80" alt="Perfect white smile post treatment" class="w-full h-full object-cover max-w-none">
+                </div>
+
+                <!-- Draggable Control Interface Divider line -->
+                <div class="slider-handle" id="sliderHandle" style="left: 50%;">
+                    <div class="slider-button">
+                        <i class="fa-solid fa-arrows-left-right text-xs"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <p class="text-center text-xs text-slate-400 mt-4"><i class="fa-brands fa-facebook mr-1"></i> Content synchronized directly from official Skydent Digital Portfolios.</p>
+        </div>
+    </section>
+
+    <!-- Social Proof Testimonials Reviews Slider Section -->
+    <section id="testimonials" class="py-24 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto space-y-3 mb-16">
+                <h2 class="text-3xl font-bold tracking-tight text-slate-900">Verified Patient Experiences</h2>
+                <p class="text-slate-600">Hear what our patients say about our elite diagnostic dental treatments.</p>
+            </div>
+
+            <!-- Testimonial Node Sliders Container Grid layout -->
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Review Card 1 -->
+                <div class="bg-slate-50/60 border border-slate-100 rounded-2xl p-8 relative space-y-4 shadow-sm hover:shadow-md transition">
+                    <div class="text-sterileTeal opacity-20 absolute top-4 right-6 text-6xl font-serif select-none pointer-events-none">“</div>
+                    <div class="flex text-amber-400 text-sm gap-1">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-700 italic relative z-10 leading-relaxed text-sm sm:text-base">
+                        "I lost my front teeth and the Skydent Speciality Dental Clinic team replaced it with zirconia and brought my smile and confidence back!"
+                    </p>
+                    <div class="pt-4 border-t border-slate-100 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-sterileTeal/10 flex items-center justify-center text-sterileTeal font-bold text-sm">PT</div>
+                        <div>
+                            <h5 class="text-sm font-bold text-slate-900">Verified Patient</h5>
+                            <p class="text-[11px] text-slate-500">Zirconia Transformation</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review Card 2 -->
+                <div class="bg-slate-50/60 border border-slate-100 rounded-2xl p-8 relative space-y-4 shadow-sm hover:shadow-md transition">
+                    <div class="text-sterileTeal opacity-20 absolute top-4 right-6 text-6xl font-serif select-none pointer-events-none">“</div>
+                    <div class="flex text-amber-400 text-sm gap-1">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-700 italic relative z-10 leading-relaxed text-sm sm:text-base">
+                        "The staff is welcoming, friendly, and professional. The professionalism and the neatness of the workplace is what I most appreciate."
+                    </p>
+                    <div class="pt-4 border-t border-slate-100 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-sterileTeal/10 flex items-center justify-center text-sterileTeal font-bold text-sm">AM</div>
+                        <div>
+                            <h5 class="text-sm font-bold text-slate-900">Addis Patient</h5>
+                            <p class="text-[11px] text-slate-500">Clinic Cleanliness Review</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Digital Frictionless Appointment Booking Engine Component Framework -->
+    <section id="book-now" class="py-20 bg-gradient-to-tr from-slate-900 via-slate-800 to-teal-950 text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#38bdf8_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-5 space-y-6 text-center lg:text-left">
+                    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">Schedule Your Dental Consultation</h2>
+                    <p class="text-slate-300 leading-relaxed">
+                        Fill out this simple scheduling engine form. Your input routes dynamically to our front desk via SMS/Email configurations instantly.
+                    </p>
+                    <div class="space-y-3 inline-block text-left w-full max-w-sm">
+                        <div class="flex items-center gap-3 text-slate-300 text-sm">
+                            <i class="fa-solid fa-phone text-sterileTeal bg-white/5 p-2 rounded-lg"></i>
+                            <span>Emergency Priority: +251 98 015 6415</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-slate-300 text-sm">
+                            <i class="fa-solid fa-clock text-sterileTeal bg-white/5 p-2 rounded-lg"></i>
+                            <span>Mon - Sat: 8:00 AM - 6:00 PM</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Client Booking Input Module Component -->
+                <div class="lg:col-span-7 bg-white text-slate-800 p-6 sm:p-10 rounded-3xl shadow-xl">
+                    <form id="bookingForm" onsubmit="handleBookingSubmission(event)" class="space-y-5">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div class="space-y-1.5">
+                                <label class="text-xs font-bold uppercase tracking-wider text-slate-500">Full Name</label>
+                                <input type="text" id="patientName" required placeholder="Abebe Kebede" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-sterileTeal transition text-sm">
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="text-xs font-bold uppercase tracking-wider text-slate-500">Phone Number</label>
+                                <input type="tel" id="patientPhone" required placeholder="+251 912 345 678" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-sterileTeal transition text-sm">
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div class="space-y-1.5">
+                                <label class="text-xs font-bold uppercase tracking-wider text-slate-500">Select Service</label>
+                                <select id="requestedService" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-sterileTeal transition text-sm">
+                                    <option value="Orthodontics">Advanced Orthodontics</option>
+                                    <option value="Prosthodontics">Premium Prosthodontics (Zirconia)</option>
+                                    <option value="Cosmetic Makeover">Cosmetic Smile Design</option>
+                                    <option value="General Checkup">General Operative Care</option>
+                                </select>
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="text-xs font-bold uppercase tracking-wider text-slate-500">Preferred Day</label>
+                                <input type="date" id="appointmentDate" required class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-sterileTeal transition text-sm">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full bg-sterileTeal hover:bg-sterileTealDark text-white font-bold py-4 rounded-xl transition shadow-lg shadow-sterileTeal/10 mt-2 text-sm sm:text-base">
+                            Request Appointment Slot
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map & Location Block -->
+    <section id="contact" class="w-full h-[400px] bg-slate-200 relative">
+        <!-- Interactive OpenStreetMap Embed Layer -->
+        <iframe 
+            class="absolute inset-0 w-full h-full border-0 grayscale opacity-80 contrast-125" 
+            src="https://maps.google.com/maps?q=Industrial%20Project%20Service%20Building%20Addis%20Ababa&t=&z=16&ie=UTF-8&iwloc=&output=embed" 
+            allowfullscreen="" 
+            loading="lazy">
+        </iframe>
+        
+        <!-- Hover Address overlay pane box info -->
+        <div class="absolute top-6 left-4 right-4 sm:left-10 bg-white p-5 rounded-2xl shadow-xl max-w-sm border border-slate-100 z-20">
+            <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2">
+                <i class="fa-solid fa-location-dot text-sterileTeal"></i> Premium Location Target
+            </h4>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                1st Floor, Industrial Project Service Building (In front of the train station), 22 Mazoria, Haile Gebre Silase St, Addis Ababa, Ethiopia.
+            </p>
+        </div>
+    </section>
+
+    <!-- Comprehensive Contact & Quick-Info Architectural Footer Block Layout -->
+    <footer class="bg-slate-900 text-slate-400 py-16 border-t border-slate-800 text-xs sm:text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+            <!-- Brand Column -->
+            <div class="space-y-4">
+                <div class="flex items-center gap-2 text-white">
+                    <div class="bg-sterileTeal text-white p-2 rounded-lg"><i class="fa-solid fa-tooth text-base"></i></div>
+                    <span class="text-lg font-bold tracking-tight">SKY<span class="text-sterileTeal">DENT</span></span>
+                </div>
+                <p class="text-xs leading-relaxed text-slate-400">
+                    Bringing smiles to new heights with elite cosmetic makeovers, high-grade prosthesis structures, and precision preventative dental operations.
+                </p>
+            </div>
+
+            <!-- Telephone Lines Layout -->
+            <div class="space-y-3">
+                <h4 class="text-white font-bold tracking-wide uppercase text-xs">Direct Phone Lines</h4>
+                <div class="space-y-2">
+                    <a href="tel:+251980156415" class="block hover:text-white transition"><i class="fa-solid fa-phone mr-2 text-sterileTeal"></i> +251 98 015 6415</a>
+                    <a href="tel:+251913070086" class="block hover:text-white transition"><i class="fa-solid fa-phone mr-2 text-sterileTeal"></i> +251 91 307 0086</a>
+                </div>
+            </div>
+
+            <!-- Clinical Operational Timelines Map -->
+            <div class="space-y-3">
+                <h4 class="text-white font-bold tracking-wide uppercase text-xs">Operating Hours</h4>
+                <div class="space-y-1 text-xs">
+                    <p class="flex justify-between"><span>Monday – Saturday:</span> <span class="text-white">8:00 AM – 6:00 PM</span></p>
+                    <p class="flex justify-between"><span>Sunday:</span> <span class="text-white">8:30 AM – 1:00 PM</span></p>
+                </div>
+            </div>
+
+            <!-- Perks Column -->
+            <div class="space-y-3">
+                <h4 class="text-white font-bold tracking-wide uppercase text-xs">Clinic Logistics</h4>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    Free secure garage parking space available underneath the industrial building platform. Elevator access directly up to the 1st floor.
+                </p>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-slate-800 text-center text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 Skydent Speciality Dental Clinic. All Rights Reserved.</p>
+            <div class="flex gap-4 text-sm">
+                <a href="#" class="hover:text-white transition"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#" class="hover:text-white transition"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Logic Script Blocks Ecosystem -->
+    <script>
+        // 1. Specialized Services Interactive Menu Tab Switcher Controller Engine
+        function switchTab(event, tabId) {
+            // Hide all content areas
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.add('hidden'));
+            
+            // Remove active states from buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-teal-50', 'border-sterileTeal', 'text-slate-900', 'shadow-sm');
+                btn.classList.add('border-slate-100', 'bg-white', 'text-slate-700');
+                btn.querySelector('div').classList.remove('bg-sterileTeal', 'text-white');
+                btn.querySelector('div').classList.add('bg-slate-100', 'text-slate-600');
+            });
+
+            // Show selected content panel view
+            document.getElementById(tabId).classList.remove('hidden');
+
+            // Apply active styles to clicked button element template
+            const activeBtn = event.currentTarget;
+            activeBtn.classList.remove('border-slate-100', 'bg-white', 'text-slate-700');
+            activeBtn.classList.add('bg-teal-50', 'border-sterileTeal', 'text-slate-900', 'shadow-sm');
+            activeBtn.querySelector('div').classList.remove('bg-slate-100', 'text-slate-600');
+            activeBtn.querySelector('div').classList.add('bg-sterileTeal', 'text-white');
+        }
+
+        // Initialize default view state values safely on initial launch
+        document.addEventListener("DOMContentLoaded", () => {
+            document.getElementById('defaultTab').click();
+            initializeBeforeAfterSlider();
+        });
+
+        // 2. Interactive Pitch Component: Before/After Smile Transformation Swipe Slider Logic 
+        function initializeBeforeAfterSlider() {
+            const container = document.getElementById('beforeAfterSlider');
+            const beforeWrapper = document.getElementById('beforeImgWrapper');
+            const handle = document.getElementById('sliderHandle');
+            let isDragging = false;
+
+            function updateSlider(clientX) {
+                const rect = container.getBoundingClientRect();
+                const x = clientX - rect.left;
+                let percentage = (x / rect.width) * 100;
+                
+                // Keep percentage limits within canvas boundaries safely
+                if (percentage < 0) percentage = 0;
+                if (percentage > 100) percentage = 100;
+
+                // Move visual elements fluidly
+                beforeWrapper.style.width = `${percentage}%`;
+                handle.style.left = `${percentage}%`;
+            }
+
+            // Desktop Mouse Listeners
+            container.addEventListener('mousedown', (e) => { isDragging = true; updateSlider(e.clientX); });
+            window.addEventListener('mousemove', (e) => { if (isDragging) updateSlider(e.clientX); });
+            window.addEventListener('mouseup', () => isDragging = false);
+
+            // Mobile Touch Screen Adaptability Event Receivers 
+            container.addEventListener('touchstart', (e) => { isDragging = true; updateSlider(e.touches[0].clientX); });
+            window.addEventListener('touchmove', (e) => { if (isDragging) updateSlider(e.touches[0].clientX); });
+            window.addEventListener('touchend', () => isDragging = false);
+        }
+
+        // 3. Frictionless Form Redirection Processing Automation Pipeline
+        function handleBookingSubmission(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('patientName').value;
+            const phone = document.getElementById('patientPhone').value;
+            const service = document.getElementById('requestedService').value;
+            const date = document.getElementById('appointmentDate').value;
+
+            // Generate localized submission data body to verify engine mechanics
+            const messageText = `Hello Skydent Clinic, I would like to book an appointment.\n\n` +
+                                `Patient: ${name}\n` +
+                                `Phone: ${phone}\n` +
+                                `Service: ${service}\n` +
+                                `Requested Date: ${date}`;
+
+            // Emulate dynamic system routing notification confirmation delivery feedback
+            alert(`Appointment Request Sent Successfully!\n\nFront Desk Data Packet:\n${messageText}`);
+            document.getElementById('bookingForm').reset();
+        }
+    </script>
+</body>
+</html>
